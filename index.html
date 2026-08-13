@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be Mine? ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd6e7,#fff,#ff9aa2);
+position:relative;
+}
+
+/* Floating Hearts */
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 10s linear infinite;
+opacity:.6;
+pointer-events:none;
+}
+
+@keyframes float{
+0%{
+transform:translateY(110vh) scale(.6);
+opacity:0;
+}
+20%{opacity:.8;}
+100%{
+transform:translateY(-120px) scale(1.4);
+opacity:0;
+}
+}
+
+/* Card */
+
+.card{
+width:90%;
+max-width:430px;
+padding:35px;
+text-align:center;
+background:rgba(255,255,255,.18);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.35);
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,.15);
+animation:pop .8s ease;
+z-index:5;
+}
+
+@keyframes pop{
+from{
+transform:scale(.8);
+opacity:0;
+}
+to{
+transform:scale(1);
+opacity:1;
+}
+}
+
+h1{
+font-size:2rem;
+color:#ff2567;
+}
+
+.subtitle{
+margin-top:10px;
+color:#555;
+}
+
+.question{
+margin:30px 0;
+font-size:1.4rem;
+font-weight:600;
+color:#c2185b;
+}
+
+.buttons{
+position:relative;
+height:150px;
+}
+
+button{
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+transition:.3s;
+position:absolute;
+}
+
+#yes{
+left:20%;
+bottom:15px;
+background:#ff2e63;
+color:white;
+box-shadow:0 8px 20px rgba(255,0,80,.4);
+}
+
+#yes:hover{
+transform:scale(1.08);
+}
+
+#no{
+right:20%;
+bottom:15px;
+background:#444;
+color:white;
+}
+
+/* QR */
+
+.qr{
+margin-top:30px;
+}
+
+.qr-box{
+margin:auto;
+margin-top:10px;
+width:140px;
+height:140px;
+border:3px dashed white;
+border-radius:15px;
+display:flex;
+justify-content:center;
+align-items:center;
+background:rgba(255,255,255,.25);
+color:#555;
+font-size:14px;
+}
+
+/* Celebration */
+
+#celebrate{
+position:fixed;
+inset:0;
+background:linear-gradient(135deg,#ff4b7d,#ff89b4,#fff);
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+z-index:999;
+animation:fade .6s;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+#celebrate h1{
+color:white;
+font-size:2.2rem;
+padding:20px;
+text-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.bigHeart{
+font-size:100px;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+50%{
+transform:scale(1.2);
+}
+}
+
+/* Confetti */
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+animation:fall 4s linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px) rotate(0deg);
+}
+100%{
+transform:translateY(120vh) rotate(720deg);
+}
+}
+
+/* Music Button */
+
+#musicBtn{
+position:fixed;
+top:20px;
+right:20px;
+width:55px;
+height:55px;
+border-radius:50%;
+background:white;
+font-size:22px;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+z-index:1000;
+}
+
+</style>
+</head>
+<body>
+
+<button id="musicBtn">🔊</button>
+
+<div class="card">
+
+<h1>Will You Be Mine? ❤️</h1>
+
+<p class="subtitle">
+I have something special to ask you...
+</p>
+
+<div class="question">
+Will you be my girlfriend? 🌹
+</div>
+
+<div class="buttons">
+
+<button id="yes">
+YES ❤️
+</button>
+
+<button id="no">
+NO 💔
+</button>
+
+</div>
+
+<div class="qr">
+<h3>QR Code</h3>
+<div class="qr-box">
+Replace With<br>Your QR Code
+</div>
+</div>
+
+</div>
+
+<div id="celebrate">
+
+<div class="bigHeart">❤️</div>
+
+<h1>
+Yay! ❤️<br>
+You just made me the happiest person in the world!
+</h1>
+
+</div>
+
+<!-- Music -->
+<audio id="bgMusic" loop autoplay>
+<source src="romantic.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// Floating Hearts
+
+for(let i=0;i<35;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.animationDuration=6+Math.random()*8+"s";
+
+h.style.fontSize=(15+Math.random()*25)+"px";
+
+h.style.animationDelay=Math.random()*8+"s";
+
+document.body.appendChild(h);
+
+}
+
+// Celebration
+
+document.getElementById("yes").onclick=()=>{
+
+document.getElementById("celebrate").style.display="flex";
+
+for(let i=0;i<180;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.background=`hsl(${Math.random()*360},100%,60%)`;
+
+c.style.animationDelay=Math.random()*3+"s";
+
+document.getElementById("celebrate").appendChild(c);
+
+}
+
+};
+
+// NO Button
+
+const no=document.getElementById("no");
+
+function moveButton(){
+
+const w=window.innerWidth-no.offsetWidth-20;
+
+const h=window.innerHeight-no.offsetHeight-20;
+
+no.style.left=Math.random()*w+"px";
+
+no.style.top=Math.random()*h+"px";
+
+}
+
+document.addEventListener("mousemove",(e)=>{
+
+const rect=no.getBoundingClientRect();
+
+const dx=e.clientX-(rect.left+rect.width/2);
+
+const dy=e.clientY-(rect.top+rect.height/2);
+
+const distance=Math.sqrt(dx*dx+dy*dy);
+
+if(distance<120){
+
+moveButton();
+
+}
+
+});
+
+no.addEventListener("touchstart",(e)=>{
+
+e.preventDefault();
+
+moveButton();
+
+});
+
+// Music
+
+const music=document.getElementById("bgMusic");
+
+const musicBtn=document.getElementById("musicBtn");
+
+musicBtn.onclick=()=>{
+
+if(music.paused){
+
+music.play();
+
+musicBtn.innerHTML="🔊";
+
+}else{
+
+music.pause();
+
+musicBtn.innerHTML="🔇";
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
